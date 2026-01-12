@@ -1,0 +1,130 @@
+{
+  "$schema-template": "2.0.0",
+  "modulesContent": {
+    "$edgeAgent": {
+      "properties.desired": {
+        "schemaVersion": "1.0",
+        "runtime": {
+          "type": "docker",
+          "settings": {
+            "minDockerVersion": "v1.25",
+            "loggingOptions": "",
+            "registryCredentials": {}
+          }
+        },
+        "systemModules": {
+          "edgeAgent": {
+            "type": "docker",
+            "settings": {
+              "image": "mcr.microsoft.com/azureiotedge-agent:1.4",
+              "createOptions": "{}"
+            }
+          },
+          "edgeHub": {
+            "type": "docker",
+            "settings": {
+              "image": "mcr.microsoft.com/azureiotedge-hub:1.4",
+              "createOptions": "{\"HostConfig\":{\"PortBindings\":{\"5671/tcp\":[{\"HostPort\":\"5671\"}],\"8883/tcp\":[{\"HostPort\":\"8883\"}],\"443/tcp\":[{\"HostPort\":\"443\"}]}}}"
+            },
+            "env": {
+              "OptimizeForPerformance": {
+                "value": "false"
+              },
+              "UpstreamProtocol": {
+                "value": "AmqpWs"
+              }
+            }
+          }
+        },
+        "modules": {
+          "sensor01": {
+            "version": "1.0",
+            "type": "docker",
+            "status": "running",
+            "restartPolicy": "always",
+            "settings": {
+              "image": "deepak9901/sensor:latest",
+              "createOptions": "{\"HostConfig\":{\"Binds\":[\"/host/data:/app/data\"]}}"
+            },
+            "env": {
+              "MACHINE_ID": {
+                "value": "IND_FAN_01"
+              },
+              "SENSOR_CONDITION": {
+                "value": "fan_on"
+              }
+            }
+          },
+          "sensor02": {
+            "version": "1.0",
+            "type": "docker",
+            "status": "running",
+            "restartPolicy": "always",
+            "settings": {
+              "image": "deepak9901/sensor:latest",
+              "createOptions": "{\"HostConfig\":{\"Binds\":[\"/host/data:/app/data\"]}}"
+            },
+            "env": {
+              "MACHINE_ID": {
+                "value": "IND_FAN_02"
+              },
+              "SENSOR_CONDITION": {
+                "value": "fan_off"
+              }
+            }
+          },
+          "sensor03": {
+            "version": "1.0",
+            "type": "docker",
+            "status": "running",
+            "restartPolicy": "always",
+            "settings": {
+              "image": "deepak9901/sensor:latest",
+              "createOptions": "{\"HostConfig\":{\"Binds\":[\"/host/data:/app/data\"]}}"
+            },
+            "env": {
+              "MACHINE_ID": {
+                "value": "IND_FAN_03"
+              },
+              "SENSOR_CONDITION": {
+                "value": "paper_intercepted"
+              }
+            }
+          },
+          "sensor04": {
+            "version": "1.0",
+            "type": "docker",
+            "status": "running",
+            "restartPolicy": "always",
+            "settings": {
+              "image": "deepak9901/sensor:latest",
+              "createOptions": "{\"HostConfig\":{\"Binds\":[\"/host/data:/app/data\"]}}"
+            },
+            "env": {
+              "MACHINE_ID": {
+                "value": "IND_FAN_04"
+              },
+              "SENSOR_CONDITION": {
+                "value": "solid_object_intercepted"
+              }
+            }
+          }
+        }
+      }
+    },
+    "$edgeHub": {
+      "properties.desired": {
+        "schemaVersion": "1.0",
+        "routes": {
+          "sensor01ToIoTHub": "FROM /messages/modules/sensor01/outputs/* INTO $upstream",
+          "sensor02ToIoTHub": "FROM /messages/modules/sensor02/outputs/* INTO $upstream",
+          "sensor03ToIoTHub": "FROM /messages/modules/sensor03/outputs/* INTO $upstream",
+          "sensor04ToIoTHub": "FROM /messages/modules/sensor04/outputs/* INTO $upstream"
+        },
+        "storeAndForwardConfiguration": {
+          "timeToLiveSecs": 7200
+        }
+      }
+    }
+  }
+}

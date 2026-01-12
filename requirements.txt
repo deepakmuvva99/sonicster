@@ -1,0 +1,5 @@
+azure-iot-device
+librosa
+numpy
+paho-mqtt
+python-dotenv

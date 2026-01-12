@@ -1,0 +1,43 @@
+services:
+  sensor-base:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    environment:
+      - MACHINE_ID=IND_FAN_01
+      - SENSOR_CONDITION=fan_on
+
+  sensor-01:
+    extends:
+      service: sensor-base
+    container_name: sonicster-sensor-01
+    environment:
+      - MACHINE_ID=IND_FAN_01
+      - SENSOR_CONDITION=fan_on
+
+  sensor-02:
+    extends:
+      service: sensor-base
+    container_name: sonicster-sensor-02
+    environment:
+      - MACHINE_ID=IND_FAN_02
+      - SENSOR_CONDITION=fan_off
+
+  sensor-03:
+    extends:
+      service: sensor-base
+    container_name: sonicster-sensor-03
+    environment:
+      - MACHINE_ID=IND_FAN_03
+      - SENSOR_CONDITION=paper_intercepted
+
+  sensor-04:
+    extends:
+      service: sensor-base
+    container_name: sonicster-sensor-04
+    environment:
+      - MACHINE_ID=IND_FAN_04
+      - SENSOR_CONDITION=solid_object_intercepted
